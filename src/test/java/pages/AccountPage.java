@@ -8,7 +8,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 public class AccountPage extends BasePage {
     private final By logoutButton = By.xpath("//button[text()='Выход']");
     private final By profileText = By.xpath("//a[text()='Профиль']");
-    private final By accountTitle = By.xpath("//div[contains(@class, 'Account')]");
+    private final By accountContainer = By.xpath("//div[contains(@class, 'Account')]");
 
     public AccountPage(WebDriver driver) {
         super(driver);
@@ -16,17 +16,21 @@ public class AccountPage extends BasePage {
 
     @Step("Нажать кнопку 'Выход'")
     public void clickLogoutButton() {
-        wait.until(ExpectedConditions.elementToBeClickable(logoutButton));
-        driver.findElement(logoutButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(logoutButton)).click();
     }
 
     @Step("Проверить, что открыта страница аккаунта")
     public boolean isAccountPageDisplayed() {
-        try {
-            // Проверяем наличие кнопки "Выход" (главный признак страницы аккаунта)
-            return wait.until(ExpectedConditions.visibilityOfElementLocated(logoutButton)) != null;
-        } catch (Exception e) {
-            return false;
-        }
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(logoutButton)) != null;
+    }
+
+    @Step("Проверить, что кнопка 'Выход' отображается")
+    public boolean isLogoutButtonDisplayed() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(logoutButton)) != null;
+    }
+
+    @Step("Дождаться загрузки страницы аккаунта")
+    public void waitForAccountPageLoaded() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(accountContainer));
     }
 }

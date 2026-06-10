@@ -5,8 +5,6 @@ import io.qameta.allure.junit5.AllureJunit5;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -20,19 +18,11 @@ public class ConstructorTest extends BaseTest {
     public void testGoToBunsSection() {
         homePage.open();
 
-        // Кликаем на раздел "Соусы" и ждём его активации
         homePage.clickSaucesSection();
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(
-                By.xpath("//div[contains(@class, 'tab_tab_type_current')]"),
-                "Соусы"
-        ));
+        homePage.waitForSectionActive("Соусы");
 
-        // Кликаем на раздел "Булки" и ждём его активации
         homePage.clickBunsSection();
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(
-                By.xpath("//div[contains(@class, 'tab_tab_type_current')]"),
-                "Булки"
-        ));
+        homePage.waitForSectionActive("Булки");
 
         assertEquals("Булки", homePage.getActiveSectionText());
     }
@@ -44,10 +34,7 @@ public class ConstructorTest extends BaseTest {
         homePage.open();
 
         homePage.clickSaucesSection();
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(
-                By.xpath("//div[contains(@class, 'tab_tab_type_current')]"),
-                "Соусы"
-        ));
+        homePage.waitForSectionActive("Соусы");
 
         assertEquals("Соусы", homePage.getActiveSectionText());
     }
@@ -59,10 +46,7 @@ public class ConstructorTest extends BaseTest {
         homePage.open();
 
         homePage.clickFillingsSection();
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(
-                By.xpath("//div[contains(@class, 'tab_tab_type_current')]"),
-                "Начинки"
-        ));
+        homePage.waitForSectionActive("Начинки");
 
         assertEquals("Начинки", homePage.getActiveSectionText());
     }

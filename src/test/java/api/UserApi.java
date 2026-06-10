@@ -3,10 +3,11 @@ package api;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import models.User;
+import config.Constants;
+
 import static io.restassured.RestAssured.given;
 
 public class UserApi {
-    private static final String BASE_URL = "https://qa-stellarburgers.education-services.ru";
     private static String accessToken;
 
     @Step("Создать пользователя через API")
@@ -15,7 +16,7 @@ public class UserApi {
                 .header("Content-type", "application/json")
                 .body(user)
                 .when()
-                .post(BASE_URL + "/api/auth/register");
+                .post(Constants.API_REGISTER);
     }
 
     @Step("Удалить пользователя через API")
@@ -24,7 +25,8 @@ public class UserApi {
             given()
                     .header("Authorization", accessToken)
                     .when()
-                    .delete(BASE_URL + "/api/auth/user");
+                    .delete(Constants.API_USER);
+            accessToken = null;
         }
     }
 
@@ -34,7 +36,7 @@ public class UserApi {
                 .header("Content-type", "application/json")
                 .body(user)
                 .when()
-                .post(BASE_URL + "/api/auth/login");
+                .post(Constants.API_LOGIN);
 
         if (response.statusCode() == 200) {
             accessToken = response.jsonPath().getString("accessToken");

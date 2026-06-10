@@ -27,7 +27,8 @@ public class AccountTest extends BaseTest {
         homePage.open();
         homePage.clickLoginButton();
         loginPage.login(testUser.getEmail(), testUser.getPassword());
-        wait.until(ExpectedConditions.urlContains("qa-stellarburgers.education-services.ru"));
+
+        assertTrue(homePage.isHomePageDisplayed(), "Главная страница не загрузилась после входа");
     }
 
     @AfterEach
@@ -42,23 +43,8 @@ public class AccountTest extends BaseTest {
     public void testGoToPersonalAccount() {
         homePage.clickPersonalAccount();
 
-        // Ждем изменения URL
-        wait.until(ExpectedConditions.urlContains("/account"));
-
-        // Дополнительная задержка для загрузки страницы
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        // Проверяем URL
-        assertTrue(driver.getCurrentUrl().contains("/account"),
-                "URL не содержит /account. Текущий URL: " + driver.getCurrentUrl());
-
-        // Проверяем наличие кнопки "Выход"
-        boolean isAccountPage = accountPage.isAccountPageDisplayed();
-        assertTrue(isAccountPage, "Страница аккаунта не загрузилась или кнопка 'Выход' не найдена");
+        assertTrue(accountPage.isAccountPageDisplayed(),
+                "Страница аккаунта не загрузилась - кнопка 'Выход' не найдена");
     }
 
     @Test
@@ -66,12 +52,11 @@ public class AccountTest extends BaseTest {
     @Description("Проверка перехода в конструктор из личного кабинета")
     public void testGoToConstructorFromAccount() {
         homePage.clickPersonalAccount();
-        wait.until(ExpectedConditions.urlContains("/account"));
+        assertTrue(accountPage.isAccountPageDisplayed(), "Не удалось открыть страницу аккаунта");
 
         homePage.clickConstructor();
 
-        wait.until(ExpectedConditions.urlContains("qa-stellarburgers.education-services.ru"));
-        assertTrue(driver.getCurrentUrl().contains("qa-stellarburgers.education-services.ru"));
+        assertTrue(homePage.isHomePageDisplayed(), "Конструктор не открылся после клика на кнопку 'Конструктор'");
     }
 
     @Test
@@ -79,12 +64,11 @@ public class AccountTest extends BaseTest {
     @Description("Проверка перехода в конструктор через логотип")
     public void testGoToConstructorViaLogo() {
         homePage.clickPersonalAccount();
-        wait.until(ExpectedConditions.urlContains("/account"));
+        assertTrue(accountPage.isAccountPageDisplayed(), "Не удалось открыть страницу аккаунта");
 
         homePage.clickLogo();
 
-        wait.until(ExpectedConditions.urlContains("qa-stellarburgers.education-services.ru"));
-        assertTrue(driver.getCurrentUrl().equals("https://qa-stellarburgers.education-services.ru/"));
+        assertTrue(homePage.isHomePageDisplayed(), "Конструктор не открылся после клика на логотип");
     }
 
     @Test
@@ -92,19 +76,11 @@ public class AccountTest extends BaseTest {
     @Description("Проверка выхода из аккаунта по кнопке 'Выйти'")
     public void testLogout() {
         homePage.clickPersonalAccount();
-        wait.until(ExpectedConditions.urlContains("/account"));
-
-        // Небольшая пауза перед кликом
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        assertTrue(accountPage.isAccountPageDisplayed(), "Не удалось открыть страницу аккаунта");
 
         accountPage.clickLogoutButton();
 
-        // Проверяем, что перенаправило на страницу логина
-        wait.until(ExpectedConditions.urlContains("/login"));
-        assertTrue(driver.getCurrentUrl().contains("/login"));
+        assertTrue(loginPage.isLoginPageDisplayed(),
+                "Страница логина не открылась после выхода из аккаунта");
     }
 }

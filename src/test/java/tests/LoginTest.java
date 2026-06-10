@@ -10,7 +10,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -39,8 +38,7 @@ public class LoginTest extends BaseTest {
         homePage.clickLoginButton();
         loginPage.login(testUser.getEmail(), testUser.getPassword());
 
-        wait.until(ExpectedConditions.urlContains("https://qa-stellarburgers.education-services.ru/"));
-        assertTrue(driver.getCurrentUrl().contains("qa-stellarburgers.education-services.ru"));
+        assertTrue(homePage.isHomePageDisplayed(), "Не удалось войти через главную страницу");
     }
 
     @Test
@@ -51,8 +49,7 @@ public class LoginTest extends BaseTest {
         homePage.clickPersonalAccount();
         loginPage.login(testUser.getEmail(), testUser.getPassword());
 
-        wait.until(ExpectedConditions.urlContains("https://qa-stellarburgers.education-services.ru/"));
-        assertTrue(driver.getCurrentUrl().contains("qa-stellarburgers.education-services.ru"));
+        assertTrue(homePage.isHomePageDisplayed(), "Не удалось войти через личный кабинет");
     }
 
     @Test
@@ -63,8 +60,7 @@ public class LoginTest extends BaseTest {
         registrationPage.clickLoginLink();
         loginPage.login(testUser.getEmail(), testUser.getPassword());
 
-        wait.until(ExpectedConditions.urlContains("https://qa-stellarburgers.education-services.ru/"));
-        assertTrue(driver.getCurrentUrl().contains("qa-stellarburgers.education-services.ru"));
+        assertTrue(homePage.isHomePageDisplayed(), "Не удалось войти через форму регистрации");
     }
 
     @Test
@@ -75,7 +71,6 @@ public class LoginTest extends BaseTest {
         forgotPasswordPage.clickLoginLink();
         loginPage.login(testUser.getEmail(), testUser.getPassword());
 
-        wait.until(ExpectedConditions.urlContains("https://qa-stellarburgers.education-services.ru/"));
-        assertTrue(driver.getCurrentUrl().contains("qa-stellarburgers.education-services.ru"));
+        assertTrue(homePage.isHomePageDisplayed(), "Не удалось войти через форму восстановления пароля");
     }
 }

@@ -9,9 +9,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(AllureJunit5.class)
 @DisplayName("Тесты регистрации")
@@ -40,8 +40,8 @@ public class RegistrationTest extends BaseTest {
         registrationPage.open();
         registrationPage.register(name, email, password);
 
-        wait.until(ExpectedConditions.urlContains("/login"));
-        assertEquals("https://qa-stellarburgers.education-services.ru/login", driver.getCurrentUrl());
+        assertTrue(loginPage.isLoginPageDisplayed(),
+                "Страница логина не открылась после успешной регистрации");
     }
 
     @Test
@@ -51,7 +51,9 @@ public class RegistrationTest extends BaseTest {
         registrationPage.open();
         registrationPage.register("Test User", "test@test.com", "123");
 
-        assertTrue(registrationPage.isErrorMessageDisplayed());
-        assertEquals("Некорректный пароль", registrationPage.getErrorMessage());
+        assertTrue(registrationPage.isErrorMessageDisplayed(),
+                "Сообщение об ошибке не отобразилось при коротком пароле");
+        assertEquals("Некорректный пароль", registrationPage.getErrorMessage(),
+                "Текст ошибки не соответствует ожидаемому");
     }
 }
